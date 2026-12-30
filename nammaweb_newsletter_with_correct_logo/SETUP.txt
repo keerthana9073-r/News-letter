@@ -1,0 +1,56 @@
+NAMMAWEB NEWSLETTER — SETUP GUIDE
+
+WHAT THIS PACKAGE DOES
+- Provides a responsive newsletter subscription website.
+- Saves each new subscriber's name, email and subscription date in Google Sheets.
+- Sends an email notification to nammaweb@gmail.com for each new subscriber.
+- Prevents duplicate email addresses from being added.
+
+PART 1 — CREATE THE SUBSCRIBER DATABASE
+1. Sign in to the Google account that should own the subscriber list.
+2. Open https://sheets.google.com and create a blank spreadsheet.
+3. Name it: Nammaweb Newsletter Subscribers.
+4. Keep the spreadsheet open.
+
+PART 2 — ADD THE BACKEND
+1. In the spreadsheet, choose Extensions → Apps Script.
+2. Delete the starter code in Code.gs.
+3. Open the Code.gs file supplied in this package and copy all its contents.
+4. Paste it into the Apps Script editor and click Save.
+5. In the Apps Script editor, choose Deploy → New deployment.
+6. Click the gear icon / Select type and choose Web app.
+7. Set “Execute as” to Me.
+8. Set access to “Anyone” (or the broadest access permitted by your organisation).
+9. Click Deploy and complete Google's authorization prompts.
+10. Copy the Web app URL ending in /exec.
+
+PART 3 — CONNECT THE WEBSITE
+1. Open index.html in Notepad or a code editor.
+2. Find this line:
+   const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+3. Replace the placeholder text with your copied Web app URL. Keep the quotation marks.
+4. Save index.html.
+
+PART 4 — PUBLISH THE WEBSITE
+- GitHub Pages: upload index.html to your repository and enable Pages in repository Settings.
+- Vercel: import the repository or deploy the folder as a static site.
+- Test the live website using an email address you control.
+
+TESTING
+1. Subscribe using your own name and email address.
+2. Confirm the row appears in the Google Sheet.
+3. Confirm a notification arrives at nammaweb@gmail.com.
+4. Submit the same email again; it should report that the email is already subscribed.
+
+IMPORTANT
+- The notification is sent from the Google account that owns/deploys the Apps Script, not directly from nammaweb@gmail.com. The recipient notification goes to nammaweb@gmail.com.
+- Google may show an authorization or access warning during setup. Review the script and authorize it using the account that owns the spreadsheet.
+- Do not put passwords, API keys or private credentials in index.html.
+- Before collecting public subscriptions, add a privacy notice and a clear unsubscribe process appropriate to your organisation. This starter version does not yet send newsletters or process unsubscribe requests; it only records subscriptions and sends new-subscriber notifications.
+- If you change the Apps Script code after deployment, use Deploy → Manage deployments → Edit → New version → Deploy.
+
+LOGO: Upload nammaweb-logo.webp in the same folder as index.html when publishing the site.
+
+LOGO FIX: The Nammaweb logo is embedded directly inside index.html. No separate logo image file is required.
+
+The latest supplied Nammaweb logo is embedded directly in index.html. No separate logo file is needed.
